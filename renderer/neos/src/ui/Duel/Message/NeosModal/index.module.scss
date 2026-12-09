@@ -1,0 +1,79 @@
+.modal {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0 !important;
+  bottom: 0 !important;
+  top: -webkit-fill-available;
+  margin: auto;
+  height: fit-content;
+}
+
+.modal.mini {
+  top: auto !important;
+  bottom: 0 !important;
+  margin: 0 auto;
+
+  :global(.ant-modal-body),
+  :global(.ant-modal-footer) {
+    display: none;
+  }
+
+  :global(.ant-modal-header) {
+    margin-bottom: 0;
+  }
+
+  .prompt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.movable:global(.ant-modal) :global(.ant-modal-content) {
+  background: rgba(246, 248, 242, 0.86);
+}
+.drag-handle {
+  font:
+    700 clamp(14px, 1.5vw, 18px) / 1.4 system-ui,
+    sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 1.5rem;
+  cursor: grab;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+  &:focus-visible {
+    outline: 2px solid #edf578;
+    outline-offset: 4px;
+  }
+}
+
+.prompt {
+  min-width: 0;
+  max-height: 26dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.grip {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 32px;
+  touch-action: none;
+  color: #e2ec51;
+  flex-shrink: 0;
+}
+
+.wrap {
+  pointer-events: none;
+}
+
+:global(html[data-duel-landscape]) .drag-handle {
+  font-size: calc(var(--duel-ui-text) + 1px);
+}

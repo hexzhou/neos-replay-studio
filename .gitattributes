@@ -1,0 +1,11 @@
+* text=auto
+# Preserve the original Git blob IDs, including on Windows.
+renderer/neos/** -text
+renderer/neos-filed/** -text
+neos-assets/** -text
+tests/e2e/fixtures/replays/** -text
+*.png binary
+*.jpg binary
+*.webp binary
+*.wav binary
+*.yrp3d binary

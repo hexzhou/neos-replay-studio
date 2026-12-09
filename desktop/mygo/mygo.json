@@ -1,0 +1,12 @@
+{
+  "name": "NEOS Replay Studio",
+  "slug": "neos-replay-studio",
+  "identifier": "io.github.hexzhou.neos-replay-studio",
+  "version": "0.0.1",
+  "icon": "../neos-replay-icon.png",
+  "publisher": "hexzhou",
+  "bindings": "../mygo-client.ts",
+  "out": "../../builds/replay-studio-mygo",
+  "resources": ["../player", "../LICENSE", "../THIRD-PARTY-NOTICES.txt"],
+  "macos": { "minimumSystemVersion": "13.0" }
+}

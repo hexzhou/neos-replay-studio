@@ -1,0 +1,124 @@
+.container {
+  position: fixed;
+  display: flex;
+  top: 0;
+  bottom: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(12px, env(safe-area-inset-top)) 0
+    max(12px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
+  pointer-events: none;
+  z-index: 100;
+  --bg-color: #1b2b32;
+  width: clamp(136px, 14vw, 200px);
+}
+
+.life-bar {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  color: white;
+  background-color: var(--bg-color);
+  font-family: var(--theme-font);
+  padding: 10px 12px;
+  border-radius: 2px;
+  border-inline-start: 4px solid #8b9b98;
+  &:global(.life-bar-activated) {
+    border-color: #dfea53;
+  }
+  // text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  .name {
+    font-size: 12px;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .life {
+    font-size: clamp(20px, 2vw, 28px);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    min-height: 1em;
+  }
+}
+.timer-container {
+  width: 100%;
+}
+.hints {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 5rem;
+  overflow-y: auto;
+  pointer-events: auto;
+  color: #d3dce3;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.timer-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #ffffff26;
+  overflow: hidden;
+
+  > div {
+    height: 100%;
+    background: #8ca7b6;
+  }
+}
+
+.timer-container[data-active="true"] {
+  .timer-track > div {
+    background: #dfea53;
+  }
+}
+
+@media (max-height: 500px) {
+  .life-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    gap: 6px;
+    .name {
+      min-width: 0;
+    }
+    .life {
+      flex-shrink: 0;
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .hints {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      max-height: 3rem;
+    }
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .container {
+    bottom: calc(100dvh - var(--duel-toolbar-top, 100dvh));
+  }
+}
+
+:global(html[data-duel-landscape]) {
+  .life-bar {
+    padding: 4px 6px;
+    gap: 3px;
+    .name { font-size: var(--duel-ui-caption); }
+    .life { font-size: calc(var(--duel-ui-text) * 1.45); }
+  }
+  .container {
+    inset: 0 auto 0 0;
+    padding: 0;
+    width: var(--duel-rail);
+  }
+}

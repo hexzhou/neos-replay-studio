@@ -1,0 +1,13 @@
+.ant-app {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+[data-testid="duel-toolbar"],
+[data-testid="duel-chain-setting"],
+.ant-tooltip,
+.ant-message,
+.ant-notification,
+.ant-alert {
+  display: none !important;
+}

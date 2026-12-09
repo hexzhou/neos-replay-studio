@@ -1,0 +1,235 @@
+.mat-bg {
+  transform-style: preserve-3d;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--row-gap);
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  .row {
+    display: flex;
+    column-gap: var(--col-gap);
+    &.opponent {
+      flex-direction: row-reverse;
+    }
+  }
+}
+
+.artwork {
+  position: absolute;
+  left: -18%;
+  width: 136%;
+  max-width: none;
+  top: 0;
+  height: 50%;
+  object-fit: cover;
+  opacity: 0.65;
+  pointer-events: none;
+  transform: translateZ(-1px);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  &[data-player="me"] {
+    top: 50%;
+    mask-image: linear-gradient(to top, #000 80%, transparent);
+  }
+}
+
+.block {
+  height: var(--block-height-m);
+  width: var(--block-width);
+  background-color: #e5eee21c;
+  outline: 1px solid #d7e4de4a;
+  outline-offset: -1px;
+  position: relative;
+  &.extra {
+    margin-inline: calc(var(--block-width) / 2 + var(--col-gap) / 2);
+  }
+  &.szone {
+    height: var(--block-height-s);
+  }
+  &.highlight {
+    background: #e1eb5154;
+    outline: 2px dashed #ebf57a;
+    cursor: pointer;
+    &:hover {
+      background: #e1eb5178;
+    }
+  }
+}
+
+// Keep the slot's full rectangular hit area and yield to gameplay indicators.
+.row > .block:not(.highlight, .linked, .hinted) {
+  --rail: #85e3e3;
+  --edge: #62b7bf80;
+  --cut: 9px;
+  background: transparent;
+  outline: none;
+
+  &.szone {
+    --rail: #85bacb;
+    --edge: #6294aa80;
+  }
+
+  &.extra {
+    --rail: #c6b6fb;
+    --edge: #b19dd480;
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &::before {
+    clip-path: polygon(
+      var(--cut) 0,
+      100% 0,
+      100% calc(100% - var(--cut)),
+      calc(100% - var(--cut)) 100%,
+      0 100%,
+      0 var(--cut)
+    );
+    // Two diagonal strokes close the cut corners of the inset outline.
+    background:
+      linear-gradient(
+          135deg,
+          transparent 6px,
+          var(--edge) 6px 7.5px,
+          transparent 7.5px
+        )
+        top left,
+      linear-gradient(
+          -45deg,
+          transparent 6px,
+          var(--edge) 6px 7.5px,
+          transparent 7.5px
+        )
+        bottom right,
+      linear-gradient(145deg, #6eced319, #11263140 65%, #85c7d019);
+    background-size:
+      var(--cut) var(--cut),
+      var(--cut) var(--cut),
+      100% 100%;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  &::after {
+    background:
+      linear-gradient(to left, var(--rail) 65%, transparent) top right / 22% 2px,
+      linear-gradient(var(--rail), transparent) top right / 2px 18%,
+      linear-gradient(to right, var(--rail) 65%, transparent) bottom left / 22%
+        2px,
+      linear-gradient(to top, var(--rail), transparent) bottom left / 2px 18%;
+    background-repeat: no-repeat;
+  }
+}
+
+// 下面应该和moveToOutside、moveToGround对应
+.other-blocks {
+  width: 0;
+  height: 0;
+  &.op {
+    transform: rotate(180deg);
+  }
+  position: absolute;
+  --height: var(--card-height-o);
+  --width: calc(var(--height) * var(--card-ratio));
+  --left: calc(
+    var(--col-gap) * 2 + var(--block-width) * 2.5 +
+      var(--block-outside-offset-x) + var(--width) / 2
+  );
+  --top: calc(
+    var(--row-gap) + var(--block-height-m) +
+      (var(--block-height-m) - var(--height)) / 2
+  );
+
+  .banish,
+  .field,
+  .graveyard,
+  .deck,
+  .extra-deck {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    height: var(--height);
+    width: var(--width);
+    top: var(--top);
+    left: var(--left);
+  }
+  .field {
+    left: calc(-1 * var(--left));
+  }
+  .banish {
+    top: calc(var(--top) - var(--row-gap) - var(--height));
+  }
+  .deck {
+    --left: calc(
+      var(--deck-offset-x) + 2 * (var(--block-width) + var(--col-gap))
+    );
+    left: var(--left);
+    top: calc(
+      var(--deck-offset-y) + 2 * var(--block-height-m) + 2 * var(--row-gap)
+    );
+    transform: translate(-50%, -50%) rotate(calc(-1 * var(--deck-rotate-z)));
+    height: var(--deck-card-height);
+    width: calc(var(--deck-card-height) * var(--card-ratio));
+    &.extra-deck {
+      left: calc(-1 * var(--left));
+      transform: translate(-50%, -50%) rotate(var(--deck-rotate-z));
+    }
+  }
+}
+
+// 被禁用的样式
+.disabled-cross {
+  width: 100%;
+  height: 100%;
+  cursor: not-allowed;
+  background: linear-gradient(
+      to top right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) calc(50% - 1.5px),
+      red 50%,
+      rgba(0, 0, 0, 0) calc(50% + 1.5px),
+      rgba(0, 0, 0, 0) 100%
+    ),
+    linear-gradient(
+      to bottom right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) calc(50% - 1.5px),
+      red 50%,
+      rgba(0, 0, 0, 0) calc(50% + 1.5px),
+      rgba(0, 0, 0, 0) 100%
+    );
+  display: none;
+}
+
+.disabled-cross.show {
+  display: block;
+}
+
+.block.glowing {
+  --shadow-color: #dfea53;
+  box-shadow:
+    0 0 3px 3px var(--shadow-color),
+    0 0 25px 2px #dfea5355;
+  background: var(--shadow-color);
+  border-radius: 2px;
+  .triangle {
+    display: none;
+  }
+}
+
+.block.linked {
+  box-shadow:
+    inset 0 0 0 2px #65deff,
+    inset 0 0 20px #3ab2d955;
+  background-color: #287b9940;
+}
+.block.hinted {
+  box-shadow: inset 0 0 0 2px #e5c76a;
+  background-color: #b7994540;
+}

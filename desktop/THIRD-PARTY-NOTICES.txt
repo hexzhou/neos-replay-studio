@@ -1,0 +1,32 @@
+NEOS Replay Studio is an independent project maintained by hexzhou.
+Source and build instructions: https://github.com/hexzhou/neos-replay-studio
+Studio and the shared NEOS renderer are distributed under GNU GPL version 3.
+See LICENSE. Original copyright notices continue to apply.
+
+NEOS renderer and replay fixtures: DarkNeos/neos-ts authors and contributors.
+https://github.com/DarkNeos/neos-ts
+The exact revision, included paths, and Git blob IDs are in renderer/SNAPSHOT.txt.
+Field artwork index: https://github.com/DarkNeos/neos-field (manifest only).
+
+MyGo: Copyright (c) 2026 MyGo contributors. MIT; see MyGo-LICENSE in the
+application, or third_party/mygo/LICENSE in a recursive source checkout.
+https://github.com/egoist/mygo
+macOS and Windows use the system WKWebView and WebView2 respectively.
+
+FFmpeg is invoked as a separate executable. See ffmpeg/ for its license,
+source information and build details for the target platform.
+Apple Silicon: FFmpeg 8.0.1 + x264 b35605a; exact source archives and build
+script are included. Intel Mac and Windows use ffmpeg-static b6.1.1:
+https://github.com/eugeneware/ffmpeg-static/releases/tag/b6.1.1
+
+The WebAssembly duel engine is supplied by koishipro-core.js, and the card
+database reader uses sql.js. Versions are pinned in package-lock.json.
+https://github.com/purerosefallen/koishipro-core.js
+https://github.com/sql-js/sql.js
+
+The NEOS interface icons, card back, and sound effects are from the upstream
+project. The iconfont sprite is the set used by NEOS:
+https://at.alicdn.com/t/c/font_4188978_m65y344sn8h.js
+Card art, field images, card data, and scripts are retrieved from the resource
+servers as needed. Artwork, audio, and trademarks remain the property of
+their respective holders. No affiliation with the game publisher is implied.

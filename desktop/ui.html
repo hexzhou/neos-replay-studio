@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; media-src http://127.0.0.1:*; style-src 'self'; script-src 'self'; connect-src 'none'"
+    />
+    <title>NEOS Replay Studio</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <main>
+      <section class="workspace" aria-label="视频预览">
+        <div class="screen">
+          <div id="empty">
+            <div class="play-symbol">▷</div>
+            <h2 id="empty-title">拖入录像</h2>
+            <button id="choose-center">选择录像</button>
+          </div>
+          <img id="preview" alt="当前导出画面" hidden /><video
+            id="video"
+            controls
+            hidden
+          ></video>
+        </div>
+        <div id="status" class="status-line" hidden>
+          <strong id="phase" role="status"></strong><span id="percent"></span>
+        </div>
+        <progress
+          id="progress"
+          value="0"
+          max="100"
+          aria-label="导出进度"
+          hidden
+        ></progress>
+        <div id="stats" class="stats" hidden>
+          <span id="frames"></span><span id="elapsed"></span>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <div id="result" hidden>
+          <div class="result-copy">
+            <p id="result-summary"></p>
+            <p id="result-path"></p>
+          </div>
+          <button id="reveal" class="secondary" hidden>在文件夹中查看</button>
+        </div>
+        <section id="queue" aria-label="录像队列" hidden>
+          <div class="queue-controls">
+            <span id="queue-summary" role="status"></span>
+            <button id="clear-finished" class="secondary" hidden>
+              清除已完成
+            </button>
+            <div id="queue-pages" hidden>
+              <button id="queue-prev" class="secondary" aria-label="上一页">
+                ‹
+              </button>
+              <span id="queue-page"></span>
+              <button id="queue-next" class="secondary" aria-label="下一页">
+                ›
+              </button>
+            </div>
+          </div>
+          <ol id="queue-items"></ol>
+        </section>
+      </section>
+      <aside aria-label="导出设置">
+        <section class="file-section" aria-label="录像文件">
+          <button id="choose" class="file">
+            <span>添加录像</span><span>＋</span>
+          </button>
+        </section>
+        <section class="settings-section">
+          <fieldset id="settings" aria-label="视频设置">
+            <label class="resolution"
+              >分辨率<select id="width">
+                <option value="3840">4K · 3840 × 2160</option>
+                <option value="2560">2K · 2560 × 1440</option>
+                <option value="1920">1080P · 1920 × 1080</option>
+              </select></label
+            >
+            <div class="pair">
+              <label
+                >帧率<select id="fps">
+                  <option value="60">60 FPS</option>
+                  <option value="30">30 FPS</option>
+                </select></label
+              ><label
+                >回放速度<select id="speed">
+                  <option value="1.5">1.5 倍</option>
+                  <option value="1">1 倍</option>
+                  <option value="2">2 倍</option>
+                </select></label
+              >
+            </div>
+            <div class="pair">
+              <label
+                >页面缩放<select id="zoom">
+                  <option value="125">125%</option>
+                  <option value="100">100%</option>
+                  <option value="150">150%</option>
+                </select></label
+              ><label
+                >终场停留<input
+                  id="hold"
+                  type="number"
+                  min="1"
+                  max="30"
+                  value="5"
+                  aria-label="终场停留秒数"
+                /><small>秒</small></label
+              >
+            </div>
+            <div class="options">
+              <label class="check"
+                ><input id="sound" type="checkbox" checked />保留游戏音效</label
+              >
+              <label class="check"
+                ><input id="field-artwork" type="checkbox" />场地背景图</label
+              >
+            </div>
+          </fieldset>
+        </section>
+        <div class="actions">
+          <button id="export" class="primary" disabled>导出 MP4</button
+          ><button id="cancel" class="secondary" hidden>取消导出</button>
+        </div>
+      </aside>
+    </main>
+    <script type="module" src="./mygo-ui.ts"></script>
+  </body>
+</html>

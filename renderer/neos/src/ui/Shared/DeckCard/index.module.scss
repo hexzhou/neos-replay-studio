@@ -1,0 +1,60 @@
+.card {
+  cursor: move;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.1);
+  aspect-ratio: var(--card-ratio);
+  position: relative;
+  background-size: contain;
+  content-visibility: auto;
+  transition: 0.1s;
+  &:hover {
+    filter: brightness(0.9);
+  }
+  // 插入线覆盖在卡图边缘，不占布局宽度，也不拦截拖放事件。
+  &[data-drop-position]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: #67e8f9;
+    z-index: 2;
+    pointer-events: none;
+  }
+  &[data-drop-position="before"]::after {
+    left: 0;
+  }
+  &[data-drop-position="after"]::after {
+    right: 0;
+  }
+  .cardname {
+    z-index: 1;
+    pointer-events: none;
+    color: #f6f8f2;
+    background: #1b2b32;
+    font-size: 12px;
+    position: absolute;
+    padding: 5px;
+    top: 0;
+    bottom: 0;
+    max-height: 100%;
+    margin: auto;
+    left: 0;
+    height: fit-content;
+    width: 100%;
+    text-align: center;
+    line-height: 1.75em;
+    overflow: hidden; //超出的文本隐藏
+    text-overflow: ellipsis; //溢出用省略号显示
+  }
+  .cardcover {
+    position: relative;
+  }
+  .cardlimit {
+    pointer-events: none;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+  }
+}

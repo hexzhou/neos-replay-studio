@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "preserve",
+    "allowImportingTsExtensions": true,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@/*": ["./renderer/neos/src/*"],
+      "neos-filed/*": ["./renderer/neos-filed/*"],
+      "neos-assets/*": ["./neos-assets/*"],
+      "mygo-runtime": ["./third_party/mygo/packages/runtime/src/index.ts"]
+    },
+    "moduleDetection": "force"
+  },
+  "include": ["src/desktop", "renderer/neos/src", "desktop/mygo-ui.ts"]
+}

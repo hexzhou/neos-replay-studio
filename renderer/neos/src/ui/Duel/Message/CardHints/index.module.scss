@@ -1,0 +1,22 @@
+.hints {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #304547;
+  font: 12px/1.4 var(--theme-font);
+  overflow-wrap: anywhere;
+  margin: 6px 0;
+
+  &:empty {
+    display: none;
+  }
+  [data-complete="true"] {
+    color: #28623c;
+  }
+  [data-complete="false"] {
+    color: #794c08;
+  }
+  [data-chain-index] {
+    color: #62418d;
+  }
+}

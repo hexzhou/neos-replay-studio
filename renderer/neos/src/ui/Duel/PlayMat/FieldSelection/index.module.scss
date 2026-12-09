@@ -1,0 +1,43 @@
+.bar {
+  position: fixed;
+  z-index: 950;
+  left: 50%;
+  bottom: max(64px, calc(100vh - var(--duel-toolbar-top, 100vh) + 12px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 85vw;
+  width: max-content;
+  padding: 10px 16px;
+  border: 1px solid #a5b4ae;
+  background: #f6f8f2;
+  color: #1b2b32;
+  box-shadow: inset 4px 0 #dfea53;
+  border-radius: 2px;
+  > span:first-child {
+    max-width: 45vw;
+  }
+}
+
+:global(html[data-duel-landscape]) {
+  .bar {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    gap: 4px;
+    padding: 6px;
+    font-size: var(--duel-ui-text);
+    > span:first-child {
+      width: 100%;
+      max-width: none;
+      max-height: calc(var(--duel-surface-height) * 0.28);
+      overflow-y: auto;
+      overflow-wrap: anywhere;
+      overscroll-behavior: contain;
+    }
+  }
+}

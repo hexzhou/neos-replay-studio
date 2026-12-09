@@ -1,0 +1,234 @@
+@charset "utf-8";
+
+// 在页面边界关闭下拉刷新等手势，保留内部列表的正常滚动传递。
+html,
+body {
+  overscroll-behavior: none;
+}
+
+/* 默认字体大小，适用于PC端 */
+html {
+  font-size: 16px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  // 保留列表的单指横向、纵向滚动，关闭双击和双指缩放。
+  touch-action: pan-x pan-y;
+  -webkit-touch-callout: none;
+  --neos-adaptive-scale: 1;
+  --neos-adaptive-width: 100vw;
+  --neos-adaptive-height: 100vh;
+}
+
+/* 在移动端上设置不同的字体大小 */
+/* iPad */
+@media screen and (max-width: 1280px) {
+  html {
+    font-size: 14px;
+  }
+}
+/* Mobile */
+@media screen and (max-width: 1080px) {
+  html {
+    font-size: 10px;
+  }
+}
+
+body {
+  color-scheme: light;
+  color: rgba(255, 255, 255, 0.87);
+  background: #0f131e;
+  display: block;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  font-family: var(--theme-font);
+  --theme-font: "Electrolize", sans-serif;
+  --nato-serif-font: "Noto Serif SC", serif;
+  --header-height: 3.5rem;
+  #root {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: var(--neos-adaptive-width);
+    height: var(--neos-adaptive-height);
+    margin: 0;
+    transform: translate(-50%, -50%) scale(var(--neos-adaptive-scale));
+    transform-origin: center center;
+    will-change: transform;
+  }
+}
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+  display: block; // 取消默认的4px下边距
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html[data-neos-animation="disabled"] {
+  *,
+  *::before,
+  *::after {
+    // 组件动画同时由 MotionProvider 关闭，避免弹窗等待结束事件。
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.duel-mat {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 0;
+  height: 100%;
+}
+
+.duel-mat-camera {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  perspective: var(--perspective);
+}
+
+.duel-mat-camera,
+.duel-mat-plane,
+.duel-mat-card-container {
+  transform-style: preserve-3d;
+}
+
+.duel-mat-plane {
+  transform: translateX(0) translateY(0) translateZ(0)
+    rotateX(var(--plane-rotate-x));
+  width: fit-content;
+}
+
+.duel-mat-card-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// 与对局弹窗保持一致，只让背景半透明。
+.duel-translucent-drawer {
+  .ant-drawer-content-wrapper {
+    box-shadow: none;
+  }
+
+  .ant-drawer-content {
+    background: rgba(246, 248, 242, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .ant-drawer-header {
+    background: #1b2b32;
+    border-bottom: 3px solid #dfea53;
+    .ant-drawer-title,
+    .ant-drawer-close {
+      color: #f6f8f2;
+    }
+  }
+}
+
+// 右侧侧栏为底部工具栏保留实际可点击区域，兼容场地缩放。
+.duel-side-drawer {
+  bottom: max(
+    0px,
+    calc(100vh - var(--duel-toolbar-top, calc(100vh - 88px)) + 12px)
+  ) !important;
+
+  .ant-drawer-content-wrapper {
+    max-height: 100%;
+  }
+}
+
+.duel-right-rail {
+  display: contents;
+}
+
+// The unscaled body also contains Ant Design's fixed-position portals.
+html[data-duel-landscape] {
+  --duel-safe-left: max(6px, env(safe-area-inset-left));
+  --duel-safe-right: max(6px, env(safe-area-inset-right));
+  --duel-safe-top: max(4px, env(safe-area-inset-top));
+  --duel-safe-bottom: max(4px, env(safe-area-inset-bottom));
+  --duel-surface-height: calc(min(100dvh, var(--duel-visible-height)) - var(--duel-safe-top) - var(--duel-safe-bottom));
+  --duel-surface-width: calc(var(--duel-visible-width) - var(--duel-safe-left) - var(--duel-safe-right));
+
+  --duel-ui-text: clamp(11px, min(calc(var(--duel-rail) / 12), calc(var(--duel-surface-height) / 26)), 14px);
+  --duel-ui-caption: clamp(10px, calc(var(--duel-ui-text) - 1px), 12px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  body {
+    inset: auto;
+    left: calc(var(--duel-offset-x) + var(--duel-safe-left));
+    top: calc(var(--duel-offset-y) + var(--duel-safe-top));
+    width: var(--duel-surface-width);
+    height: var(--duel-surface-height);
+    transform: translateZ(0);
+  }
+
+  .duel-right-rail {
+    position: absolute;
+    z-index: 999;
+    inset: 0 0 0 auto;
+    width: var(--duel-rail);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+
+  .duel-right-rail .ant-btn,
+  .duel-right-rail .ant-select,
+  .ant-modal-body,
+  .ant-modal-footer .ant-btn {
+    font-size: var(--duel-ui-text);
+  }
+
+  .ant-modal {
+    max-width: calc(var(--duel-surface-width) - 12px);
+  }
+  .ant-modal-content {
+    max-height: calc(var(--duel-surface-height) - 20px);
+  }
+  .ant-modal-header {
+    max-height: calc(var(--duel-surface-height) * 0.31);
+    overflow-y: auto;
+  }
+  .ant-modal-footer {
+    padding-block: 6px;
+  }
+  .ant-dropdown-menu {
+    max-height: calc(var(--duel-surface-height) - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .ant-message {
+    pointer-events: none;
+    .ant-message-notice-content { pointer-events: none; }
+  }
+  .duel-side-drawer {
+    bottom: max(0px, calc(var(--duel-surface-height) - var(--duel-toolbar-top) + var(--duel-offset-y) + var(--duel-safe-top) + 4px)) !important;
+  }
+}

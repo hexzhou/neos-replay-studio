@@ -1,0 +1,41 @@
+.container {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 10.5rem;
+  align-items: center;
+  justify-content: safe center;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  padding: 1rem 0.125rem;
+  overflow-x: auto;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1;
+    padding: 0.5rem;
+    background: transparent;
+    border-color: #899e96;
+
+    &:hover,
+    &:focus-visible {
+      border-color: #315f64;
+      background: #e4edba;
+    }
+  }
+
+  img {
+    width: 6.25rem;
+    flex-shrink: 0;
+    aspect-ratio: 59 / 86;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .defense {
+    transform: rotate(-90deg);
+  }
+}
